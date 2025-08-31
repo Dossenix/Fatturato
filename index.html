@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro Fatturato RP • Legal Dept</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Registro Fatturato RP</h1>
+    <p class="subtitle">Seleziona il servizio, inserisci gli importi quando richiesti e registra. I totali restano salvati nel browser.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Modulo</h2>
+
+      <label for="service">Servizio</label>
+      <select id="service"></select>
+
+      <div id="dynamic-fields" class="grid"></div>
+
+      <div class="grid two">
+        <div>
+          <label>Prezzo (calcolato)</label>
+          <input id="price" type="text" readonly />
+        </div>
+        <div>
+          <label>Compenso (calcolato)</label>
+          <input id="fee" type="text" readonly />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="calc">Calcola</button>
+        <button id="add" class="primary">Aggiungi al registro</button>
+        <button id="copy">Copia modulo</button>
+      </div>
+    </section>
+
+    <section class="card totals">
+      <h2>Totali</h2>
+      <div class="grid three">
+        <div>
+          <label>Compenso Totale</label>
+          <input id="totalFee" type="text" readonly />
+        </div>
+        <div>
+          <label>Fatture Totali</label>
+          <input id="totalInvoices" type="text" readonly />
+        </div>
+        <div>
+          <label>Processi Totali</label>
+          <input id="totalTrials" type="text" readonly />
+        </div>
+      </div>
+      <div class="actions">
+        <button id="reset" class="danger">Azzerare stipendi e contatori</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Vedi listino e regole di calcolo</summary>
+        <div id="pricebook"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <small>Made for RP • Fun tool (non ufficiale). Salvataggio locale via <code>localStorage</code>.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
